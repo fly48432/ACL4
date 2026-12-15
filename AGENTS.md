@@ -136,11 +136,10 @@ Policy:
 
 ### Broker
 
-Uses upstream remote rule:
+Uses upstream remote rules via jsDelivr:
 
-```text
-https://raw.githubusercontent.com/Arthur-vx/broker-rules/main/rule/Shadowrocket/Broker/Broker.list
-```
+- Loon: `https://cdn.jsdelivr.net/gh/Arthur-vx/broker-rules@main/rule/Loon/Broker/Broker.list`
+- Clash: `https://cdn.jsdelivr.net/gh/Arthur-vx/broker-rules@main/rule/Clash/Broker/Broker.yaml` (prefixed with `clash-classic:` in `MY/Subconverter_Clash.ini`)
 
 Policy:
 
@@ -149,7 +148,7 @@ Policy:
 
 Reason: the upstream broker list includes US brokers such as Schwab and IBKR.
 
-For Clash `MY/Clash.yaml`, this provider is `format: text` because the upstream rule is a plain list, not YAML.
+For Clash `MY/Clash.yaml`, this uses the native YAML provider (`*RuleProviders` default `format: yaml`) over jsDelivr so `proxy: DIRECT` updates reliably.
 
 ### Wi-Fi Calling
 
